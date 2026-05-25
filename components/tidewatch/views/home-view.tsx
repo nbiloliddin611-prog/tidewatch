@@ -220,9 +220,13 @@ export function HomeView({ onNavigate }: HomeViewProps) {
             <p className="text-white/60 max-w-xl mx-auto mb-8">
               Connect with the largest Blox Fruits trading community. Get help, share tips, and find trade partners.
             </p>
-            <button className="bg-gold hover:bg-gold-light text-ocean-deep font-bold px-8 py-4 rounded-xl text-lg transition-all duration-200">
-              Join Discord
-            </button>
+            <a 
+              href="https://discord.gg/42Q5qp9n2z" 
+              target="_blank" 
+              rel="noopener noreferrer"
+             className="inline-block bg-gold hover:bg-gold-light text-ocean-deep font-bold px-8 py-4 rounded-xl text-lg transition-all duration-200 text-center">
+           Join Discord
+          </a>
           </div>
         </div>
       </section>
@@ -249,7 +253,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               <button onClick={() => onNavigate("news")} className="hover:text-white transition-colors">
                 News
               </button>
-              <a href="#" className="hover:text-white transition-colors">Discord</a>
+              <a href="https://discord.gg/42Q5qp9n2z" className="hover:text-white transition-colors">Discord</a>
               <a href="#" className="hover:text-white transition-colors">Twitter</a>
             </div>
             <p className="text-xs text-white/40">
