@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Ocean & Gold Palette from TideWatch */
+  --ocean-deep: #0a1628;
+  --ocean-mid: #0d2240;
+  --ocean-surface: #1a3a5c;
+  --ocean-light: #2a5a8c;
+  --ocean-pale: #e8f4fd;
+  --ocean-mist: #f0f8ff;
+  --gold: #c9a84c;
+  --gold-light: #e8c87a;
+  --gold-pale: #fdf6e3;
+  --gold-dark: #9a7a2e;
+  --foam: #f5fafe;
+  --slate: #4a6580;
+  --slate-light: #6b8aaa;
+  --text-primary: #0a1628;
+  --text-secondary: #2d4a66;
+  --text-muted: #4a6580;
+  --divider: rgba(10, 22, 40, 0.1);
+  --card-shadow: 0 2px 20px rgba(10, 22, 40, 0.08), 0 1px 4px rgba(10, 22, 40, 0.04);
+  --card-shadow-hover: 0 8px 40px rgba(10, 22, 40, 0.14), 0 2px 8px rgba(10, 22, 40, 0.08);
+
+  /* Semantic tokens */
+  --background: var(--foam);
+  --foreground: var(--text-primary);
+  --card: #ffffff;
+  --card-foreground: var(--text-primary);
+  --popover: #ffffff;
+  --popover-foreground: var(--text-primary);
+  --primary: var(--ocean-deep);
+  --primary-foreground: #ffffff;
+  --secondary: var(--ocean-pale);
+  --secondary-foreground: var(--ocean-deep);
+  --muted: var(--ocean-mist);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold);
+  --accent-foreground: var(--ocean-deep);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: var(--divider);
+  --input: var(--divider);
+  --ring: var(--gold);
+  --radius: 0.75rem;
+
+  /* Sidebar tokens */
+  --sidebar: var(--ocean-deep);
+  --sidebar-foreground: rgba(255, 255, 255, 0.7);
+  --sidebar-primary: var(--gold);
+  --sidebar-primary-foreground: var(--ocean-deep);
+  --sidebar-accent: var(--ocean-mid);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: var(--gold);
+
+  /* Chart colors */
+  --chart-1: var(--gold);
+  --chart-2: var(--ocean-light);
+  --chart-3: #22c55e;
+  --chart-4: var(--ocean-surface);
+  --chart-5: var(--gold-dark);
+}
+
+@theme inline {
+  --font-sans: 'Lato', 'Lato Fallback', system-ui, sans-serif;
+  --font-serif: 'Cinzel', 'Cinzel Fallback', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom ocean/gold colors for direct use */
+  --color-ocean-deep: var(--ocean-deep);
+  --color-ocean-mid: var(--ocean-mid);
+  --color-ocean-surface: var(--ocean-surface);
+  --color-ocean-light: var(--ocean-light);
+  --color-ocean-pale: var(--ocean-pale);
+  --color-ocean-mist: var(--ocean-mist);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-gold-dark: var(--gold-dark);
+  --color-foam: var(--foam);
+  --color-slate: var(--slate);
+  --color-slate-light: var(--slate-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.25s ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Demand bar animation */
+@keyframes pulse-demand {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.demand-pulse {
+  animation: pulse-demand 2s ease-in-out infinite;
+}
+
+/* Scale bar gradient */
+.fairness-scale-gradient {
+  background: linear-gradient(
+    to right,
+    #ef4444 0%,
+    #f97316 25%,
+    #22c55e 45%,
+    #22c55e 55%,
+    #f97316 75%,
+    #ef4444 100%
+  );
+}
